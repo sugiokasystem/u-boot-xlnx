@@ -44,10 +44,15 @@ static int usb5744_probe(struct udevice *dev)
 	i2c_chip = dev_get_parent_plat(priv->i2c_dev);
 	if (i2c_chip) {
 		i2c_chip->flags &= ~DM_I2C_CHIP_WR_ADDRESS;
+		// reset
+		buf = 0x0036;
+		ret = dm_i2c_write(priv->i2c_dev, 0x99, (uint8_t *)&buf, 2);
+		mdelay(10);
+		// USB attach (SMBus active)
+		buf = I2C_DATA;
 		ret = dm_i2c_write(priv->i2c_dev, 0xAA, (uint8_t *)&buf, 2);
 		if (ret) {
 			dev_err(dev, "i2c_write failed, err: %d\n", ret);
-			return ret;
 		}
 	}
 
