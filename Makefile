@@ -13,6 +13,7 @@ NAME =
 # expect to learn how to build the kernel reading this file.
 ARCH := arm
 CROSS_COMPILE := aarch64-linux-gnu-
+export SETUPTOOLS_USE_DISTUTILS := stdlib
 
 # Do not use make's built-in rules and variables
 # (this increases performance and avoids hard-to-debug behaviour)

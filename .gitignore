@@ -137,3 +137,5 @@ __pycache__
 *.diff
 include/configs/platform-top.h
 vars
+binman-fake/
+tools/mkfwumdata
