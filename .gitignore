@@ -104,3 +104,7 @@ __pycache__
 # pylint files
 /pylint.cur
 /pylint.out/
+
+*.diff
+include/configs/platform-top.h
+vars
